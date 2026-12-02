@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerTrack | Placement Dashboard</title>
+
+<style>
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #1e293b;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+/* LAYOUT */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    background: #172554;
+    color: white;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0 0 7px 10px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.tagline {
+    color: #a5b4fc;
+    font-size: 12px;
+    margin: 0 0 38px 10px;
+}
+
+.nav-title {
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 25px 10px 12px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px 12px;
+    margin: 6px 0;
+    border-radius: 8px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #29447c;
+    color: white;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* TOPBAR */
+.topbar {
+    background: white;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.topbar h2 {
+    font-size: 19px;
+}
+
+.profile {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CONTENT */
+.content {
+    padding: 30px 35px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 26px;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 23px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.blue { background: #dbeafe; }
+.green { background: #dcfce7; }
+.purple { background: #ede9fe; }
+.orange { background: #ffedd5; }
+
+.stat-card p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-top: 7px;
+    color: #172554;
+}
+
+/* COMMON CARDS */
+.panel {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 23px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.panel-heading h2 {
+    font-size: 18px;
+}
+
+/* PROGRESS */
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+/* FORMS */
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 12px 14px;
+    border: 1px solid #dbe2ec;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    min-width: 0;
+    font-size: 13px;
+}
+
+input {
+    flex: 1;
+}
+
+input:focus, select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 11px 17px;
+    background: #2563eb;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.small-btn {
+    padding: 7px 11px;
+    font-size: 11px;
+}
+
+.delete {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete:hover {
+    background: #fecaca;
+}
+
+/* LIST ITEMS */
+ul {
+    list-style: none;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #edf0f5;
+    border-radius: 9px;
+    background: #fafcff;
+    font-size: 13px;
+}
+
+li.done .item-name {
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+.item-name {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.empty {
+    color: #94a3b8;
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+/* STATUS BADGES */
+.badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.applied {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.interview {
+    color: #9333ea;
+    background: #f3e8ff;
+}
+
+.selected {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.rejected {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+/* APPLICATION LIST */
+.application-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 15px;
+    align-items: center;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 22px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 5px;
+    }
+
+    .tagline {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .topbar {
+        padding: 15px 20px;
+    }
+
+    .content {
+        padding: 22px 15px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .form-row {
+        flex-wrap: wrap;
+    }
+
+    .form-row input {
+        flex-basis: 100%;
+    }
+
+    .application-row {
+        grid-template-columns: 1fr auto;
+    }
+
+    .application-row .delete {
+        grid-column: 2;
+    }
+}
+
+@media(max-width: 380px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">Career<span>Track</span></div>
+
+        <div class="tagline">
+            YOUR CAREER, YOUR TRACK
+        </div>
+
+        <p class="nav-title">MENU</p>
+
+        <a href="#dashboard" class="nav-link active">
+            Dashboard
+        </a>
+
+        <a href="#dsa" class="nav-link">
+            DSA Preparation
+        </a>
+
+        <a href="#applications" class="nav-link">
+            Job Applications
+        </a>
+
+        <p class="nav-title">ABOUT</p>
+
+        <a href="#about" class="nav-link">
+            About CareerTrack
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Placement Dashboard</h2>
+            <div class="profile">Student Account</div>
+        </div>
+
+        <div class="content" id="dashboard">
+
+            <!-- WELCOME -->
+            <div class="welcome">
+                <h1>Welcome Back, Student!</h1>
+                <p>
+                    Manage your preparation and stay on track
+                    towards your dream career.
+                </p>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Total DSA Tasks</p>
+                        <div class="stat-icon blue">📚</div>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Completed Tasks</p>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Job Applications</p>
+                        <div class="stat-icon purple">💼</div>
+                    </div>
+                    <h2 id="totalApps">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Interviews</p>
+                        <div class="stat-icon orange">🎯</div>
+                    </div>
+                    <h2 id="totalInterviews">0</h2>
+                </div>
+
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Preparation Progress</h2>
+                    <strong id="progressNumber">0%</strong>
+                </div>
+
+                <div class="progress-info">
+                    <span>DSA tasks completed</span>
+                    <span id="progressText">0 of 0 completed</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         id="progressBar"></div>
+                </div>
+            </div>
+
+            <!-- DSA TRACKER -->
+            <section class="panel" id="dsa">
+
+                <div class="panel-heading">
+                    <h2>DSA Preparation Tracker</h2>
+                    <span class="badge applied">Practice</span>
+                </div>
+
+                <div class="form-row">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter a DSA topic or coding problem..."
+                    >
+
+                    <button onclick="addTask()">
+                        + Add Task
+                    </button>
+                </div>
+
+                <ul id="taskList"></ul>
+
+            </section>
+
+            <!-- APPLICATION TRACKER -->
+            <section class="panel" id="applications">
+
+                <div class="panel-heading">
+                    <h2>Job Application Tracker</h2>
+                    <span class="badge interview">
+                        Career Opportunities
+                    </span>
+                </div>
+
+                <div class="form-row">
+
+                    <input
+                        type="text"
+                        id="companyInput"
+                        placeholder="Enter company name..."
+                    >
+
+                    <select id="statusInput">
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <button onclick="addApplication()">
+                        + Add
+                    </button>
+
+                </div>
+
+                <ul id="applicationList"></ul>
+
+            </section>
+
+            <!-- ABOUT -->
+            <section class="panel" id="about">
+                <div class="panel-heading">
+                    <h2>About CareerTrack</h2>
+                </div>
+
+                <p style="color:#64748b; line-height:1.8;
+                          font-size:14px;">
+                    CareerTrack is a student-focused placement
+                    preparation dashboard designed to help
+                    students organize their coding practice,
+                    monitor preparation progress and manage
+                    job application activities in one place.
+                </p>
+            </section>
+
+        </div>
+
+        <footer>
+            CareerTrack | Student Placement Preparation System
+            <br><br>
+            Designed using HTML, CSS and JavaScript
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+/* LOAD DATA FROM LOCAL STORAGE */
+
+let tasks = JSON.parse(
+    localStorage.getItem("careerTasks")
+) || [];
+
+let applications = JSON.parse(
+    localStorage.getItem("careerApps")
+) || [];
+
+
+/* SAVE DATA */
+
+function saveData() {
+
+    localStorage.setItem(
+        "careerTasks",
+        JSON.stringify(tasks)
+    );
+
+    localStorage.setItem(
+        "careerApps",
+        JSON.stringify(applications)
+    );
+
+}
+
+
+/* ADD DSA TASK */
+
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+
+    let name = input.value.trim();
+
+    if (name === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    tasks.push({
+        name: name,
+        completed: false
+    });
+
+    input.value = "";
+
+    saveData();
+
+    displayTasks();
+
+}
+
+
+/* DISPLAY DSA TASKS */
+
+function displayTasks() {
+
+    let list = document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+
+        let li = document.createElement("li");
+
+        if (task.completed) {
+            li.classList.add("done");
+        }
+
+        let name = document.createElement("span");
+
+        name.className = "item-name";
+
+        name.textContent = task.name;
+
+        let actions = document.createElement("div");
+
+        actions.className = "actions";
+
+        let completeBtn = document.createElement("button");
+
+        completeBtn.className = "small-btn";
+
+        completeBtn.textContent =
+            task.completed ? "Undo" : "Complete";
+
+        completeBtn.onclick = function() {
+            toggleTask(index);
+        };
+
+        let deleteBtn = document.createElement("button");
+
+        deleteBtn.className = "small-btn delete";
+
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.onclick = function() {
+            deleteTask(index);
+        };
+
+        actions.append(completeBtn, deleteBtn);
+
+        li.append(name, actions);
+
+        list.appendChild(li);
+
+    });
+
+    if (tasks.length === 0) {
+        list.innerHTML =
+            '<p class="empty">No tasks added yet. Start your preparation!</p>';
+    }
+
+    updateStats();
+
+}
+
+
+/* COMPLETE OR UNDO TASK */
+
+function toggleTask(index) {
+
+    tasks[index].completed = !tasks[index].completed;
+
+    saveData();
+
+    displayTasks();
+
+}
+
+
+/* DELETE TASK */
+
+function deleteTask(index) {
+
+    tasks.splice(index, 1);
+
+    saveData();
+
+    displayTasks();
+
+}
+
+
+/* ADD JOB APPLICATION */
+
+function addApplication() {
+
+    let companyInput =
+        document.getElementById("companyInput");
+
+    let statusInput =
+        document.getElementById("statusInput");
+
+    let company = companyInput.value.trim();
+
+    let status = statusInput.value;
+
+    if (company === "") {
+        alert("Please enter a company name!");
+        return;
+    }
+
+    applications.push({
+        company: company,
+        status: status
+    });
+
+    companyInput.value = "";
+
+    saveData();
+
+    displayApplications();
+
+}
+
+
+/* DISPLAY APPLICATIONS */
+
+function displayApplications() {
+
+    let list =
+        document.getElementById("applicationList");
+
+    list.innerHTML = "";
+
+    applications.forEach((app, index) => {
+
+        let li = document.createElement("li");
+
+        li.className = "application-row";
+
+        let company = document.createElement("span");
+
+        company.className = "item-name";
+
+        company.textContent = app.company;
+
+        let badge = document.createElement("span");
+
+        badge.className =
+            "badge " + app.status.toLowerCase();
+
+        badge.textContent = app.status;
+
+        let deleteBtn = document.createElement("button");
+
+        deleteBtn.className = "small-btn delete";
+
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.onclick = function() {
+
+            applications.splice(index, 1);
+
+            saveData();
+
+            displayApplications();
+
+        };
+
+        li.append(company, badge, deleteBtn);
+
+        list.appendChild(li);
+
+    });
+
+    if (applications.length === 0) {
+
+        list.innerHTML =
+            '<p class="empty">No applications added yet.</p>';
+
+    }
+
+    updateStats();
+
+}
+
+
+/* UPDATE DASHBOARD STATISTICS */
+
+function updateStats() {
+
+    let total = tasks.length;
+
+    let completed = tasks.filter(
+        task => task.completed
+    ).length;
+
+    let percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    let interviews = applications.filter(
+        app => app.status === "Interview"
+    ).length;
+
+    document.getElementById("totalTasks").textContent =
+        total;
+
+    document.getElementById("completedTasks").textContent =
+        completed;
+
+    document.getElementById("totalApps").textContent =
+        applications.length;
+
+    document.getElementById("totalInterviews").textContent =
+        interviews;
+
+    document.getElementById("progressNumber").textContent =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        completed + " of " + total + " completed";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+}
+
+
+/* INITIAL DISPLAY */
+
+displayTasks();
+
+displayApplications();
+
+
+/* ENTER KEY SUPPORT */
+
+document.getElementById("taskInput").addEventListener(
+    "keydown", function(event) {
+        if (event.key === "Enter") {
+            addTask();
+        }
+    }
+);
+
+document.getElementById("companyInput").addEventListener(
+    "keydown", function(event) {
+        if (event.key === "Enter") {
+            addApplication();
+        }
+    }
+);
+
+
+/* SIDEBAR ACTIVE LINK */
+
+document.querySelectorAll(".nav-link").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        document.querySelectorAll(".nav-link")
+            .forEach(item => item.classList.remove("active"));
+
+        this.classList.add("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
